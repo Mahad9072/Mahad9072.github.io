@@ -1,202 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahad Imran — AI Engineer</title>
-<meta name="description" content="I build practical, explainable AI products for real users — from model to interface.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F766E'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#101828;--paper:#F8FAFC;--teal:#0F766E;--amber:#F59E0B;--muted:#475467;--line:#E4E7EC;--card:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15}
-a{color:var(--teal)}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(248,250,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.monogram{width:44px;height:44px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:18px}
-.brand small{display:block;color:var(--muted);font-size:12px}
-nav ul{display:flex;gap:22px;list-style:none}
-nav ul a{color:var(--ink);text-decoration:none;font-weight:500}
-section{padding:72px 0}
-.label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
-.hero{padding:88px 0 64px}
-.hero .monogram{width:76px;height:76px;border-radius:18px;font-size:32px;margin-bottom:28px}
-.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:16px}
-.hero .claim{font-size:clamp(20px,3vw,27px);font-family:"Space Grotesk";font-weight:500;max-width:760px;margin-bottom:18px}
-.hero p{color:var(--muted);max-width:680px;margin-bottom:28px}
-.btn{display:inline-block;padding:13px 24px;border-radius:10px;text-decoration:none;font-weight:600}
-.btn-amber{background:var(--amber);color:var(--ink)}
-.btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--card);margin-left:10px}
-h2{font-size:clamp(28px,4vw,38px);margin-bottom:28px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-bottom:24px}
-.card h3{font-size:24px;margin-bottom:12px}
-.card p{color:var(--muted);margin-bottom:14px}
-.card img{width:100%;border-radius:12px;border:1px solid var(--line);margin:16px 0 8px}
-.caption{font-size:13px;color:var(--muted)}
-.skills{display:flex;flex-wrap:wrap;gap:10px}
-.skills span{background:#ECFDF5;color:var(--teal);border:1px solid #A7F3D0;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
-.case h4{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:22px 0 6px}
-.case ul{color:var(--muted);padding-left:20px;margin-bottom:14px}
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media(max-width:640px){nav ul{gap:14px}.btn-ghost{margin:10px 0 0}.card{padding:22px}}
-
-/* 3D upgrade */
-#progress{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--amber));width:0;z-index:50}
-.orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;z-index:-1;pointer-events:none}
-.orb1{width:420px;height:420px;background:#5EEAD4;top:-120px;right:-80px}
-.orb2{width:360px;height:360px;background:#FCD34D;bottom:-100px;left:-100px}
-.hero{perspective:1200px}
-.hero .monogram{transform-style:preserve-3d;box-shadow:0 24px 40px rgba(15,118,110,.35),inset 0 2px 0 rgba(255,255,255,.4);animation:float 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotateX(8deg) rotateY(-10deg)}50%{transform:translateY(-14px) rotateX(-6deg) rotateY(12deg)}}
-.btn{transform-style:preserve-3d;box-shadow:0 6px 0 rgba(16,24,40,.85),0 14px 24px rgba(16,24,40,.18);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-3px) rotateX(8deg);box-shadow:0 9px 0 rgba(16,24,40,.85),0 20px 30px rgba(16,24,40,.22)}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(16,24,40,.85)}
-.btn-ghost{box-shadow:0 6px 0 #CBD5E1,0 14px 24px rgba(16,24,40,.12)}
-.card{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 10px 30px rgba(16,24,40,.06)}
-.card:hover{box-shadow:0 28px 50px rgba(16,24,40,.14)}
-.reveal{opacity:0;transform:translateY(40px) rotateX(6deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.skills span{transition:transform .2s;box-shadow:0 3px 0 #A7F3D0}
-.skills span:hover{transform:translateY(-4px) rotate(-2deg) scale(1.05)}
-nav ul a{position:relative}
-nav ul a:after{content:"";position:absolute;left:0;bottom:-4px;height:3px;width:0;background:var(--amber);transition:width .25s}
-nav ul a:hover:after{width:100%}
-#topBtn{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border:none;border-radius:16px;background:var(--teal);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 6px 0 #064E4A,0 16px 28px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:40}
-#topBtn.show{opacity:1;pointer-events:auto}
-#topBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #064E4A}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
-</head>
-<body><div id="progress"></div><div class="orb orb1"></div><div class="orb orb2"></div>
-<header><div class="wrap"><nav>
-<a class="brand" href="#home"><span class="monogram">MI</span><span><strong>Mahad Imran</strong><small>AI Engineer</small></span></a>
-<ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
-</nav></div></header>
-<main class="wrap">
-<section class="hero" id="home">
-<div class="monogram">MI</div>
-<p class="label">Final-year BS AI · SZABIST Hyderabad</p>
-<h1>Mahad Imran</h1>
-<p class="claim">I build practical, explainable AI products — from Roman Urdu emotion AI to ML systems you can read and trust.</p>
-<p>Final-year BS Artificial Intelligence at SZABIST Hyderabad. Remote AI Intern at FlyRank AI. Co-founder of MALSHI, a Pakistani D2C brand.</p>
-<a class="btn btn-amber" href="#work">See my work</a>
-<a class="btn btn-ghost" href="https://github.com/Mahad9072">GitHub</a>
-<a class="btn btn-ghost" href="https://www.linkedin.com/in/mahad-imran-7486a8200">LinkedIn</a>
-</section>
-<section id="work">
-<p class="label">Work</p>
-<h2>Proof, not promises</h2>
-<article class="card case">
-<p class="label">Case 01 · Final Year Project</p>
-<h3>Roman Urdu emotion-aware system</h3>
-<h4>Problem</h4>
-<p>Pakistani customers write Roman Urdu — Urdu in English letters, mixed with English, inconsistent spelling, short informal messages. Most emotion and sentiment tools are built for clean English and handle this poorly. A D2C brand reading its own reviews and messages is effectively reading them blind.</p>
-<h4>Approach</h4>
-<p>An emotion-aware system for Roman Urdu customer text, treating the messiness as the core problem rather than noise to ignore: spelling variation, mixed language, and scarce clean labelled data shape every design choice.</p>
-<h4>Stack</h4>
-<p>Python, Streamlit demo with single-review, batch CSV, and WhatsApp/Instagram chat-import modes.</p>
-<h4>Proof</h4>
-<img src="fyp-batch-analysis.png" alt="FYP Streamlit batch analysis of 300 Roman Urdu reviews, top emotion Satisfied, average urgency 9.9">
-<p class="caption">The working Streamlit demo: batch CSV analysis (300 reviews, top emotion Satisfied, average urgency 9.9), alongside single-review and WhatsApp/Instagram chat-import tabs. No accuracy figure is claimed without the evaluation setup that produced it.</p>
-<h4>Limitations</h4>
-<p>Roman Urdu spelling is inconsistent and labelled data is scarce, so results need careful checking against real messages, not just a test split. Sarcasm and context-dependent emotion remain hard cases.</p>
-<p>Want to talk Roman Urdu NLP? <a href="https://www.linkedin.com/in/mahad-imran-7486a8200">Message me on LinkedIn</a>.</p>
-</article>
-<article class="card case">
-<p class="label">Case 02 · FlyRank AI Internship · Dec 2026</p>
-<h3>Refresh / Content Opportunity Scoring</h3>
-<h4>Problem</h4>
-<p>Editors cannot manually review every existing page. Given a large content inventory, which pages should be inspected first for a possible refresh? Review capacity is the bottleneck, so ranking quality at the top of the queue matters more than overall accuracy.</p>
-<h4>Approach</h4>
-<p>Compare transparent rules and readable trees against a stronger model, on the same split, with every label-derived field deliberately excluded. A depth-limited tree allowed to use the label-derived trend_pct scored a perfect Precision@50 = 1.000 — that perfect score is the leakage warning, and excluding those fields, asserted in code, is part of the work.</p>
-<h4>Stack</h4>
-<p>Python, pandas, scikit-learn; notebooks executed top-to-bottom with outputs embedded; public repo a reviewer can clone and re-run.</p>
-<h4>Proof</h4>
-<ul>
-<li>Starter slice: 30,000 pages × 44 columns; 54.2% labelled declining — the base rate every Precision@K must be read against.</li>
-<li>Client-holdout evaluation (seed 42): random forest Precision@50 = <strong>0.680</strong> vs rule baseline <strong>0.240</strong> on the same split.</li>
-<li>A stale-and-visible hand rule was precise in-sample (Precision@50 = 0.660) but covered only <strong>17 pages</strong> — precise, with near-zero coverage.</li>
-<li>Warehouse run: 78.8M daily rows, 102,203 model rows, RandomForest accuracy 0.653 vs 0.633 base rate.</li>
-<li>Five ML assignments and the capstone paper submitted on the FlyRank portal (awaiting acceptance).</li>
-</ul>
-<p><a href="https://github.com/Mahad9072/flyrank-ml-internship">View the repo</a> · <a href="https://github.com/Mahad9072/flyrank-ml-internship/blob/main/submission/capstone-paper.md">Read the capstone paper</a></p>
-<h4>Limitations</h4>
-<p>Precision@50 = 0.680 still means roughly a third of the top 50 queued pages are not labelled declining. The queue prioritises human review — it does not promise that refreshing a page causes recovery, and no causal claim is made.</p>
-</article>
-<article class="card case">
-<p class="label">Case 03 · Co-founder</p>
-<h3>MALSHI — D2C herbal hair-oil brand</h3>
-<h4>Problem</h4>
-<p>Building a brand means every choice has a customer on the other side. MALSHI has no website yet; it sells and supports customers through Instagram, so the team learns from real orders and real messages — including feedback written in Roman Urdu, which connects directly to my FYP.</p>
-<h4>Approach</h4>
-<p>Co-founded MALSHI as part of a small founding team. The brand is Instagram-based for now; a website is planned, not live. Pricing, presentation, and support decisions are tested against real buyers.</p>
-<h4>Proof</h4>
-<p>Instagram: <a href="https://www.instagram.com/malshiofficial.pk">@malshiofficial.pk</a> — the brand's current home. No revenue or order figures are claimed here.</p>
-<h4>Limitations</h4>
-<p>A small team means trade-offs: polish vs speed, features vs maintenance.</p>
-<p>Building something and want an engineer who thinks like a founder? <a href="https://www.linkedin.com/in/mahad-imran-7486a8200">Message me on LinkedIn</a>.</p>
-</article>
-<article class="card case">
-<p class="label">Case 04 · Side Project · Dec 2026</p>
-<h3>Jarvis — WhatsApp ordering agent for restaurants</h3>
-<h4>Problem</h4>
-<p>Local restaurants take delivery orders by phone and WhatsApp in Roman Urdu. Staff miss messages at peak hours, totals get miscalculated, and delivery charges vary by area.</p>
-<h4>Approach</h4>
-<p>A zero-cost, open-source WhatsApp text agent: Roman Urdu intent classifier (50+ test phrases), conversation state machine, and deterministic cart pricing — prices come only from the menu config, never an LLM, so it cannot invent a price.</p>
-<h4>Stack</h4>
-<p>FastAPI, SQLite, optional local Ollama fallback, WhatsApp-style web chat UI, restaurant dashboard. 13 tests passing; full order flow verified end to end.</p>
-<h4>Proof</h4>
-<p>Demo flow: menu request → 2 chicken biryani (kam mirchi) + drink → Latifabad delivery → Rs.980 total → confirmed order on the dashboard.</p>
-<h4>Limitations</h4>
-<p>Demo stage with a fictional restaurant menu; real pilot needs the client's actual menu and WhatsApp Business setup.</p>
-</article>
-<div class="card">
-<h3>Toolkit, in use</h3>
-<div class="skills">
-<span>Python</span><span>pandas</span><span>scikit-learn</span><span>OpenCV</span><span>MediaPipe</span><span>Next.js</span><span>React</span><span>Tailwind CSS</span><span>MongoDB</span><span>n8n</span><span>Ollama</span><span>Groq</span><span>Gemini API</span>
-</div>
-</div>
-</section>
-<section id="about">
-<p class="label">About</p>
-<h2>Models that meet products</h2>
-<div class="card">
-<p>I'm Mahad Imran, a final-year BS Artificial Intelligence student at SZABIST University Hyderabad and a Remote AI Intern at FlyRank AI.</p>
-<p>My final-year project tackles emotion detection in Roman Urdu customer text — the language Pakistani customers actually type. At FlyRank I build readable, honestly-evaluated ML for content decisions, in a public repo anyone can re-run. And as a co-founder of MALSHI, an Instagram-based D2C hair-oil brand, I learn product the direct way, where the feedback loop is real customers, not a leaderboard.</p>
-<p>I got into AI because I kept seeing the same gap: tools built for clean English data, and Pakistani users typing Roman Urdu into every app they use. That gap became my final-year project, and it is still the kind of problem I want next — AI that works for the users actually in front of it, evaluated honestly enough to trust.</p>
-<p>What I care about: work that runs, decisions I can explain, and limitations stated plainly. If a number is on this site, I can show where it came from.</p>
-</div>
-</section>
-<section id="contact">
-<p class="label">Contact</p>
-<h2>Start a conversation</h2>
-<div class="card">
-<p>I'm open to AI/ML internships, junior AI roles, and collaborations — especially work where the model has to survive contact with real users.</p>
-<p style="margin:20px 0"><a class="btn btn-amber" href="https://www.linkedin.com/in/mahad-imran-7486a8200">Message me on LinkedIn</a></p>
-<p>Also: <a href="https://github.com/Mahad9072">GitHub — Mahad9072</a></p>
-</div>
-</section>
-</main>
-<footer><div class="wrap">Mahad Imran · Hyderabad, Sindh, Pakistan · Built with the Calm Engineer identity kit — Space Grotesk / Inter, ink, paper, teal, amber.</div></footer>
-<button id="topBtn" aria-label="Back to top">↑</button>
-<script>
-// scroll progress + back to top + parallax orbs
-const bar=document.getElementById('progress'),topBtn=document.getElementById('topBtn');
-addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';topBtn.classList.toggle('show',h.scrollTop>600);document.querySelector('.orb1').style.transform=`translateY(${h.scrollTop*.15}px)`;document.querySelector('.orb2').style.transform=`translateY(${-h.scrollTop*.1}px)`},{passive:true});
-topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
-// reveal on scroll
-document.querySelectorAll('.card,section h2,.hero h1,.hero .claim').forEach(el=>el.classList.add('reveal'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// 3D tilt on cards
-if(matchMedia('(pointer:fine)').matches){document.querySelectorAll('.card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg) translateY(-4px)`});c.addEventListener('mouseleave',()=>c.style.transform='')})}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahad Imran | AI engineer, Hyderabad, Pakistan</title>
+<meta name="claude:search" content="Portfolio site of AI engineer Mahad Imran, set in a 3D sorting room. Visitors type a Roman Urdu customer message and an emotion model sorts it into a tray. Objects in the room open case studies, experience and contact details.">
+<meta name="description" content="Mahad Imran builds AI that tells people what to look at first. Try his Roman Urdu emotion model in the browser, and inspect the numbers behind his ranking and ordering projects.">
+<link rel="canonical" href="https://mahad9072.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mahad9072.github.io/">
+<meta property="og:title" content="Mahad Imran builds AI that tells people what to look at first">
+<meta property="og:description" content="Write a customer message in Roman Urdu and watch his model sort it.">
+<meta property="og:image" content="https://mahad9072.github.io/img/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2724">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-xcond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zilla-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mahad Imran","jobTitle":"AI engineer","url":"https://mahad9072.github.io/","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Sindh","addressCountry":"PK"},"affiliation":{"@type":"CollegeOrUniversity","name":"SZABIST Hyderabad"},"worksFor":{"@type":"Organization","name":"FlyRank AI"},"sameAs":["https://github.com/Mahad9072","https://www.linkedin.com/in/mahad-imran-7486a8200"]}
 </script>
+<script>document.documentElement.className = 'js';</script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#qaasid">Skip to the projects</a>
+
+<header class="bar">
+  <a class="name" href="#top">Mahad Imran</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#qaasid">Work</a></li>
+      <li><a href="#papers">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<canvas id="room" aria-hidden="true"></canvas>
+
+<main id="top">
+
+<section class="hero" data-stop="room">
+  <div class="hero-text">
+    <h1>Mahad Imran builds AI that tells people what to look at first.</h1>
+    <p class="lead">I’m a final-year AI student at SZABIST Hyderabad and a remote AI intern at FlyRank AI. This is my sorting room. Write what a customer might write, and my model will pick a tray for it.</p>
+    <form class="write" data-qaasid>
+      <label for="msg-hero">A customer message in Roman Urdu</label>
+      <div class="line">
+        <input id="msg-hero" name="message" type="text" maxlength="110" autocomplete="off" autocapitalize="off" spellcheck="false" value="Product toota hua aya, refund chahiye abhi">
+        <button type="submit">Sort it</button>
+      </div>
+      <p class="answer" data-answer aria-live="polite">It runs on your device. Nothing you write is sent anywhere.</p>
+    </form>
+  </div>
+  <div class="view" data-view="room"><picture><source media="(max-width: 1000px)" srcset="img/room-small.jpg"><img src="img/room.jpg" width="1200" height="900" alt="A sorting room: a red letterbox, six message trays, a cabinet of fifty drawers, a phone with a restaurant bill, hair oil bottles and a notice board." fetchpriority="high"></picture></div>
+  <ul class="tags" aria-label="Go to">
+    <li><a href="#contact" data-tag="contact">Write to me</a></li>
+    <li><a href="#qaasid" data-tag="qaasid">Qaasid: live model</a></li>
+    <li><a href="#flyrank" data-tag="flyrank">FlyRank: 34 of the top 50 right</a></li>
+    <li><a href="#jarvis" data-tag="jarvis">Jarvis: 13 tests passing</a></li>
+    <li><a href="#malshi" data-tag="malshi">MALSHI</a></li>
+    <li><a href="#papers" data-tag="papers">Experience</a></li>
+  </ul>
+</section>
+
+<section class="stop" id="qaasid" data-stop="qaasid" aria-labelledby="h-qaasid">
+  <div class="view" data-view="qaasid"><img loading="lazy" src="img/qaasid.jpg" width="1200" height="900" alt="Six trays labelled Angry, Frustrated, Neutral, Satisfied, Urgent and Not sure. The Urgent tray holds the tallest stack of paper."></div>
+  <div class="sheet">
+    <p class="kind">Final-year project, prototype working</p>
+    <h2 id="h-qaasid">Qaasid reads a shop’s messages and finds the urgent ones</h2>
+    <p>Qaasid is Urdu for messenger. The height of each paper stack in the room is the probability the model gives that emotion.</p>
+
+    <form class="write" data-qaasid>
+      <label for="msg">Write a customer message</label>
+      <div class="line">
+        <input id="msg" name="message" type="text" maxlength="110" autocomplete="off" autocapitalize="off" spellcheck="false" value="Product toota hua aya, refund chahiye abhi">
+        <button type="submit">Sort it</button>
+      </div>
+      <div class="tries">
+        <button type="button" data-try="bohat acha product hai shukriya">A happy customer</button>
+        <button type="button" data-try="parcel nahi mila 10 din ho gaye fraud log hain">A missing parcel</button>
+        <button type="button" data-try="theek hai normal quality">One it gets wrong</button>
+      </div>
+    </form>
+
+    <div class="reading" id="reading" aria-live="polite">
+      <p class="verdict"><strong data-emotion>Urgent</strong> <span data-priority>High priority, urgency 59.3 out of 100</span></p>
+      <table class="probs">
+        <caption>What the model thinks</caption>
+        <tbody data-probs>
+          <tr><th scope="row">Angry</th><td>3.2%</td></tr>
+          <tr><th scope="row">Frustrated</th><td>7.4%</td></tr>
+          <tr><th scope="row">Neutral</th><td>5.1%</td></tr>
+          <tr><th scope="row">Satisfied</th><td>7.5%</td></tr>
+          <tr><th scope="row">Urgent</th><td>76.7%</td></tr>
+        </tbody>
+      </table>
+      <p data-why>The words that pushed it there most: <b>toota</b>, <b>hua</b> and <b>product</b>.</p>
+    </div>
+
+    <h3>The problem</h3>
+    <p>Pakistani customers write Urdu in English letters, mix in English, and spell one word several ways. Most emotion tools are built for clean English, so a small brand using one on its own reviews is reading blind.</p>
+    <h3>What I built</h3>
+    <p>A Streamlit app that takes a single review, a CSV of reviews, or a WhatsApp or Instagram chat export. Behind it is a logistic regression over word and character patterns, 13,015 of them. Character patterns help because “bohat”, “bahut” and “bht” share pieces even when the spelling changes.</p>
+    <p>Urgency comes from a rule anyone can read:</p>
+    <pre tabindex="0" role="region" aria-label="Urgency rule"><code>urgency = 50 × P(Urgent) + 30 × P(Angry) + 20 if a keyword appears
+          (refund, fraud, toota, wapis, fake, ...)
+high at 50 or more, medium at 25 or more
+confidence under 0.40 goes to “Not sure”, with urgency 0</code></pre>
+    <h3>Evidence</h3>
+    <figure>
+      <img loading="lazy" src="img/qaasid-app.jpg" width="970" height="802" alt="The Qaasid app after a batch run: 300 reviews, 0 high priority, average urgency 9.9, top emotion Satisfied.">
+      <figcaption>A batch of 300 reviews in the app. The top emotion was Satisfied, the average urgency was 9.9 out of 100, and no review was high priority.</figcaption>
+    </figure>
+    <p>The data work started from the Daraz labelled review set: 3,923 rows, 3,858 after I removed duplicates. In our first labelling pilot, two people gave the same label to 54% of 200 reviews (Cohen’s kappa 0.368), so even the labels carry doubt.</p>
+    <p>The version on this page is the same model, ported to JavaScript. Its probabilities matched the Python original on 16 test messages, to three decimal places.</p>
+    <div class="limits">
+      <h3>Limits</h3>
+      <p>This is a baseline. It misses sarcasm and context, and it can be confidently wrong on short messages. I don’t publish an accuracy figure because the evaluation isn’t finished. Next is a fine-tuned XLM-RoBERTa model. It’s a two-person university project, and this prototype is my build.</p>
+    </div>
+    <p class="links"><a href="https://github.com/Mahad9072/qaasid">Qaasid on GitHub</a></p>
+  </div>
+</section>
+
+<section class="stop" id="flyrank" data-stop="flyrank" aria-labelledby="h-flyrank">
+  <div class="view" data-view="flyrank"><img loading="lazy" src="img/flyrank.jpg" width="1200" height="900" alt="A cabinet of fifty drawers. Thirty-four are pulled out, one for each page the random forest got right."></div>
+  <div class="sheet">
+    <p class="kind">FlyRank AI internship, December 2026</p>
+    <h2 id="h-flyrank">Fifty drawers, and which ones an editor should open</h2>
+    <p>Each drawer is one of the 50 pages a method put at the top of an editor’s queue. An open drawer is a page that really was labelled as declining. Switch the method and count.</p>
+
+    <fieldset class="methods">
+      <legend>Who sorted the queue?</legend>
+      <label><input type="radio" name="method" value="12" data-name="The rule"> <span>Rule</span></label>
+      <label><input type="radio" name="method" value="20" data-name="Logistic regression"> <span>Logistic regression</span></label>
+      <label><input type="radio" name="method" value="33" data-name="The decision tree"> <span>Decision tree</span></label>
+      <label><input type="radio" name="method" value="34" data-name="The random forest" checked> <span>Random forest</span></label>
+    </fieldset>
+    <p class="count" aria-live="polite"><strong data-hits>34</strong> <span>of 50 were worth opening. <span data-method>The random forest</span> chose them.</span></p>
+
+    <h3>The problem</h3>
+    <p>An editor with thousands of pages can’t check them all. What matters is whether the first few pages in the queue deserve the time.</p>
+    <h3>What I built</h3>
+    <p>I compared a rule, a readable tree and two stronger models on the same task, using FlyRank’s anonymised search data. Whole clients were held out for testing, so no model was scored on a client it had already seen.</p>
+    <h3>Evidence</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results by method">
+    <table>
+      <caption>2,325 test pages from held-out clients, 27,675 training pages, seed 42</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">Top 50 right</th><th scope="col">Top 20 right</th><th scope="col">ROC AUC</th><th scope="col">Avg. precision</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Rule</th><td>0.240</td><td>0.150</td><td>0.627</td><td>0.468</td></tr>
+        <tr><th scope="row">Logistic regression</th><td>0.400</td><td>0.350</td><td>0.700</td><td>0.522</td></tr>
+        <tr><th scope="row">Decision tree</th><td>0.660</td><td>0.650</td><td>0.742</td><td>0.575</td></tr>
+        <tr class="best"><th scope="row">Random forest</th><td>0.680</td><td>0.700</td><td>0.747</td><td>0.610</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>One tree scored a perfect 1.000. It had been given <code>trend_pct</code>, a field the label is calculated from. I recomputed that field from the raw windows to prove the leak, removed every field like it, and made the code check that they stay out.</p>
+    <p>I also ran the approach on the full warehouse: 78.8 million daily rows, reduced to 102,203 pages.</p>
+    <div class="limits">
+      <h3>Limits</h3>
+      <p>Sixteen of the top 50 were wrong. Across the full 30,000 pages, 54.2% are declining, so a random pick would often look good too. On the warehouse the model reached 0.653 accuracy against a 0.633 base rate, which is a small gain. None of this shows that refreshing a page brings its traffic back.</p>
+    </div>
+    <p class="links"><a href="https://github.com/Mahad9072/flyrank-ml-internship">Code and notebooks</a> <a href="https://github.com/Mahad9072/flyrank-ml-internship/blob/main/submission/capstone-paper.md">Read the paper</a></p>
+  </div>
+</section>
+
+<section class="stop" id="jarvis" data-stop="jarvis" aria-labelledby="h-jarvis">
+  <div class="view" data-view="jarvis"><img loading="lazy" src="img/jarvis.jpg" width="1200" height="900" alt="A phone showing a food order in chat beside a printed bill for Rs. 980."></div>
+  <div class="sheet">
+    <p class="kind">Side project, demo working</p>
+    <h2 id="h-jarvis">Jarvis takes a restaurant order and never makes up a price</h2>
+    <p>Step through the test order. The phone shows the chat, and the bill shows what the kitchen gets.</p>
+    <div class="steps">
+      <button type="button" data-order>Start the order again</button>
+      <p aria-live="polite" data-order-text>Confirmed. Two chicken biryani with kam mirchi, one drink, delivered to Latifabad. Total Rs. 980.</p>
+    </div>
+    <h3>The problem</h3>
+    <p>Local restaurants take delivery orders by phone and WhatsApp, in Roman Urdu. At busy hours staff miss messages and get totals wrong, and the delivery charge changes by area.</p>
+    <h3>What I built</h3>
+    <p>A text agent that follows the order from the first “menu” to a confirmed bill on the restaurant’s dashboard. It runs on FastAPI and SQLite, costs nothing to run, and can fall back to a small local model through Ollama.</p>
+    <p>Prices come only from the menu file, and ordinary code adds them up. The language model never touches a price.</p>
+    <h3>Evidence</h3>
+    <p>All 13 tests pass. The intent classifier is checked on more than 50 Roman Urdu phrases, and I ran the full order above from start to finish.</p>
+    <div class="limits">
+      <h3>Limits</h3>
+      <p>The restaurant and its menu are made up. A real pilot needs a client’s own menu and a WhatsApp Business account. Voice calls are the next step, and they aren’t built yet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stop" id="malshi" data-stop="malshi" aria-labelledby="h-malshi">
+  <div class="view" data-view="malshi"><img loading="lazy" src="img/malshi.jpg" width="1200" height="900" alt="Three amber hair oil bottles labelled MALSHI."></div>
+  <div class="sheet">
+    <p class="kind">Co-founder</p>
+    <h2 id="h-malshi">MALSHI sells hair oil, and taught me why messages matter</h2>
+    <p>MALSHI is a Pakistani hair oil brand I co-founded with a small team. The product is a 150 ml bottle of Jari Booti Premium Hair Oil.</p>
+    <label class="turn" for="turn">Turn the bottle <input id="turn" type="range" min="-180" max="180" value="0" step="5"></label>
+    <h3>The problem</h3>
+    <p>Our customers order and complain in Instagram messages, often in Roman Urdu. Somebody has to read all of it and spot the person whose parcel is late. Qaasid is my attempt to fix that for shops like ours.</p>
+    <h3>What I do there</h3>
+    <p>I work on pricing, presentation, product videos and support, and we test those choices on real buyers. I also compared Pakistani and international hair oil brands on price and positioning.</p>
+    <div class="limits">
+      <h3>Limits</h3>
+      <p>MALSHI has no website yet, though one is planned. I don’t publish sales figures. The bottle in the room is my drawing, so the real label looks different.</p>
+    </div>
+    <p class="links"><a href="https://www.instagram.com/malshiofficial.pk">MALSHI on Instagram</a></p>
+  </div>
+</section>
+
+<section class="stop" id="papers" data-stop="papers" aria-labelledby="h-papers">
+  <div class="view" data-view="papers"><img loading="lazy" src="img/papers.jpg" width="1200" height="900" alt="A notice board with papers for FlyRank AI, Verge Systems, Datapoint Technologies, two Google certifications, SZABIST, freelance work and File No. 47."></div>
+  <div class="sheet">
+    <h2 id="h-papers">Experience, study and certificates</h2>
+    <dl class="record">
+      <div><dt>FlyRank AI</dt><dd>Remote AI intern. I took one ML research question from data checks to a submitted paper, with the code in public.</dd></div>
+      <div><dt>Datapoint Technologies</dt><dd>Data science intern in Hyderabad, 15 June to 7 August 2026. Finished with an official experience letter.</dd></div>
+      <div><dt>Verge Systems</dt><dd>AI internship, completed.</dd></div>
+      <div><dt>MALSHI</dt><dd>Co-founder.</dd></div>
+      <div><dt>Fiverr and Upwork</dt><dd>Freelance B2B lead generation, web research and data scraping.</dd></div>
+      <div><dt>SZABIST Hyderabad</dt><dd>BS Artificial Intelligence, 2023 to 2027, final year.</dd></div>
+    </dl>
+    <h3>Certificates</h3>
+    <ul class="plain">
+      <li>Google certification in AI</li>
+      <li>Google certification in Cybersecurity</li>
+    </ul>
+    <h3>Languages</h3>
+    <p>Urdu (native) and English (professional).</p>
+    <h3>Coursework I’d show you</h3>
+    <ul class="plain">
+      <li>A paper on prompt injection in AI tools used at universities</li>
+      <li>A paper on detecting ransomware with AI</li>
+      <li>Object detection and segmentation with YOLOv8</li>
+      <li>A 51-person survey on financial literacy and saving among Hyderabad students</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wide bench" id="bench" aria-labelledby="h-bench">
+  <h2 id="h-bench">On the bench now</h2>
+  <p class="lead">Three things I’ve started and haven’t finished.</p>
+  <div class="three">
+    <article>
+      <h3>A Rust checker for forged system messages</h3>
+      <p>Chat models use special marker tokens to tell the system’s words from the user’s. If a server lets a user type those markers, the user can pose as the system. This tool will test for that, and come with a fix and a public results table.</p>
+      <p class="state">Proving the idea. No repository or results yet.</p>
+    </article>
+    <article>
+      <h3>Bug bounty hunting</h3>
+      <p>I’m learning web application security, starting on HackerOne. It pairs with the Rust tool, since both ask what an outsider can make a system do.</p>
+      <p class="state">Beginner. Account opened December 2026.</p>
+    </article>
+    <article>
+      <h3>File No. 47</h3>
+      <p>A YouTube Shorts channel on Pakistan’s history, current affairs and tech. I use an AI voice, real photographs and a fast cut, and I review each video before it goes out.</p>
+      <p class="state">Started December 2026. <a href="https://www.youtube.com/@FileNo.47">See the channel</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="wide tools" id="tools" aria-labelledby="h-tools">
+  <h2 id="h-tools">What I use, and where I used it</h2>
+  <dl class="record">
+    <div><dt>Python, scikit-learn, pandas</dt><dd>Qaasid’s model and the FlyRank comparison</dd></div>
+    <div><dt>Streamlit</dt><dd>The Qaasid app</dd></div>
+    <div><dt>DuckDB</dt><dd>Querying FlyRank’s 78.8 million rows</dd></div>
+    <div><dt>FastAPI, SQLite, Ollama</dt><dd>Jarvis</dd></div>
+    <div><dt>JavaScript, Three.js</dt><dd>This room, and the port of Qaasid that runs in it</dd></div>
+    <div><dt>YOLOv8, OpenCV, MediaPipe</dt><dd>Computer vision coursework and practice</dd></div>
+    <div><dt>Next.js, React, Tailwind CSS, MongoDB</dt><dd>Web apps</dd></div>
+    <div><dt>n8n, Groq, Gemini API</dt><dd>Automation and language model experiments</dd></div>
+  </dl>
+</section>
+
+<section class="wide about" id="about" aria-labelledby="h-about">
+  <h2 id="h-about">Why I sort things</h2>
+  <div>
+    <p class="lead">I got into AI because the tools were built for clean English, while the people around me type Roman Urdu into every app they use.</p>
+    <p>I live in Hyderabad, Sindh, and I’m in my last year at SZABIST. Running a small brand showed me the other half of the problem. A score is only useful if a person can act on it, so I build short, ordered lists that someone can check.</p>
+    <p>I like work that runs and decisions I can explain. If a number is on this site, I can show you where it came from. After my degree I plan to apply for an AI master’s in Germany, for winter 2027/28.</p>
+  </div>
+</section>
+
+<section class="stop last" id="contact" data-stop="contact" aria-labelledby="h-contact">
+  <div class="view" data-view="contact"><img loading="lazy" src="img/contact.jpg" width="1200" height="900" alt="A red letterbox with Mahad Imran’s name on it, beside some parcels."></div>
+  <div class="sheet">
+    <h2 id="h-contact">Write to me</h2>
+    <p class="lead">I’m open to AI and ML internships, junior AI roles, and small teams that need a working first version.</p>
+    <ul class="ways">
+      <li><a class="btn" href="https://www.linkedin.com/in/mahad-imran-7486a8200">Message me on LinkedIn</a></li>
+      <li><a href="https://github.com/Mahad9072">See my code on GitHub</a></li>
+      <!-- Add your email here when ready:
+      <li><a href="mailto:you@example.com">you@example.com</a></li> -->
+    </ul>
+    <p class="foot">Mahad Imran, Hyderabad, Sindh, Pakistan</p>
+  </div>
+</section>
+
+</main>
 </body>
 </html>
