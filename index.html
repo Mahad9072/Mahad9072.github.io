@@ -217,6 +217,18 @@ confidence under 0.40 goes to “Not sure”, with urgency 0</code></pre>
     </article>
   </div>
 </section>
+<section class="wide bench" id="rustlead" aria-labelledby="h-rustlead">
+  <p class="state">Side project &middot; December 2026</p>
+  <h2 id="h-rustlead">RustLead: a lead pipeline in pure Rust.</h2>
+  <p class="standfirst">A zero-dependency Rust pipeline that ingests messy lead lists and cleans, validates, deduplicates, enriches, scores, and exports them &mdash; with a dashboard to inspect every run.</p>
+  <div class="bench-grid">
+    <article><h3>What I built</h3><p>Ingest, clean, validate, dedupe, enrich, and export stages written from scratch in pure Rust with zero dependencies, plus a dashboard showing funnel, quality, and scoring results.</p></article>
+    <article><h3>Evidence</h3><p>111k rows/sec: 100,000 leads in 0.9s and 1M in 10.1s. Tests pass 20/20, with synthetic accuracy of 1.0.</p><p><img src="https://raw.githubusercontent.com/Mahad9072/rustlead/main/screenshots/dashboard-1.png" alt="RustLead dashboard screenshot" style="max-width:100%;height:auto"></p></article>
+    <article><h3>Limits</h3><p>Honest caveat: the 1.0 accuracy is on synthetic data, not real-world leads, so real lists will score lower and need their own validation.</p></article>
+  </div>
+  <p class="bench-link"><a href="https://github.com/Mahad9072/rustlead">RustLead on GitHub</a> &middot; <a href="https://mahad9072.github.io/rustlead/dashboard.html">Live dashboard</a></p>
+</section>
+
 
 <section class="stop" id="malshi" data-stop="malshi" aria-labelledby="h-malshi">
   <div class="view" data-view="malshi"><img loading="lazy" src="img/malshi.jpg" width="1200" height="900" alt="Three amber hair oil bottles labelled MALSHI."></div>
